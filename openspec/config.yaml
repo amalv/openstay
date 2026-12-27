@@ -1,6 +1,6 @@
 presets:
   - repo: https://github.com/amalv/engineering-harness.git
-    sha: d0ab5cde6e0e5cf6e91256cdcc3d41a12e672294
+    sha: 7223689c6638340a12c1f3cdcda90740e0505ec2
     use: [engineering]
 context: |
   OpenStay is a fictional single-browser hotel front desk demo.
