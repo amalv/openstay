@@ -1,0 +1,12 @@
+pre-commit:
+  jobs:
+    - name: biome
+      glob: "*.{ts,tsx,js,mjs,json,md,yml,yaml}"
+      run: bun run biome check --write {staged_files}
+      stage_fixed: true
+    - group:
+        parallel: true
+        jobs:
+          - run: bun run typecheck
+          - run: bun run test
+          - run: bun run check:specs
