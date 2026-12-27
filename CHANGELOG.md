@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.1](https://github.com/amalv/openstay/compare/v1.0.0...v1.0.1) (2026-12-27)
+
+### Bug Fixes
+
+* **release:** include a versioned changelog in OpenStay releases ([8847cc2](https://github.com/amalv/openstay/commit/8847cc2996ba4cdd2c135009bbdf4ed385b0a4f3))
+
 ## [1.0.0](https://github.com/amalv/openstay/releases/tag/v1.0.0) (2026-12-27)
 
 ### Features
