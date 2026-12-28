@@ -1,8 +1,14 @@
 # OpenStay
 
-A fictional five-room hotel desk for trying the [engineering harness](https://github.com/amalv/engineering-harness). The weekly room calendar opens two days before today. Select an empty night or **New reservation** to record a stay. Select a booking or guest name to review details.
+[**Try the live demo**](https://amalv.github.io/openstay/) · No sign-in required. Use fictional names only.
 
-Use fictional names only. This single-tab demo stores data in the current browser on the current origin. A new browser starts with sample stays. Clearing site data removes local changes. Overlap prevention, editing, cancellation and pricing are out of scope for this version.
+OpenStay is a fictional five-room hotel desk for trying the [engineering harness](https://github.com/amalv/engineering-harness).
+
+[![OpenStay’s weekly calendar showing seven sample stays across five rooms at Casa Brisa](docs/calendar.png)](https://amalv.github.io/openstay/)
+
+The weekly room calendar starts two days before today. Select an empty night or **New reservation** to record a stay. Select a booking or guest name to review details.
+
+This single-tab demo stores data in the current browser on the current origin. A new browser starts with sample stays. Clearing site data removes local changes. Overlap prevention, editing, cancellation and pricing are out of scope for this version.
 
 ## Run locally
 
@@ -90,4 +96,10 @@ Read [CHANGELOG.md](CHANGELOG.md) or [GitHub Releases](https://github.com/amalv/
 
 Keep the Conventional Commit PR title as the squash subject. When checks pass on main, semantic-release analyses commits since the last tag. A `fix` or `perf` normally triggers a patch, `feat` a minor release and a breaking change a major release. Documentation-only commits normally skip publication.
 
-The release job commits only the generated changelog to main, tags that commit and publishes the same notes on GitHub. It needs permission to push the changelog commit. No npm package is published. Updating a hosted demo is a separate step.
+The release job commits only the generated changelog to main, tags that commit and publishes the same notes on GitHub. It needs permission to push the changelog commit. No npm package is published.
+
+## Deployment
+
+After checks pass on a push to main, GitHub Actions builds and publishes only `dist/` to GitHub Pages. Deployment runs independently of semantic-release. Pull requests test the production build without publishing it.
+
+To reproduce the Pages path locally, run `bun run build` and `bun run preview`, then open [the preview](http://localhost:4173/openstay/). The development server still runs at the root.

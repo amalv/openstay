@@ -2,10 +2,18 @@ import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date(2027, 0, 13, 12));
-  await page.goto("/");
+  await page.goto("./");
 });
 
-test("show sample stays across five rooms @OPEN-1-AC01", async ({ page }) => {
+test("show sample stays across five rooms @OPEN-1-AC01 @OPEN-5-AC01", async ({
+  page,
+}) => {
+  await expect(page).toHaveURL(/\/openstay\/$/);
+  const logo = page.getByRole("banner").locator("img");
+  await expect(logo).toHaveAttribute("src", "/openstay/mark.svg");
+  await expect
+    .poll(() => logo.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
   const calendar = page.getByRole("region", { name: "Room calendar" });
   for (const room of ["101", "102", "103", "104", "105"]) {
     await expect(calendar.getByText(room, { exact: true })).toBeVisible();
