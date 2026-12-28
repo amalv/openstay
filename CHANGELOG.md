@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0](https://github.com/amalv/openstay/compare/v1.0.1...v1.1.0) (2026-12-28)
+
+### Features
+
+* **demo:** publish OpenStay on GitHub Pages ([a3cf921](https://github.com/amalv/openstay/commit/a3cf9219dcbc4832f4790081d71b6934886ec440))
+
 ## [1.0.1](https://github.com/amalv/openstay/compare/v1.0.0...v1.0.1) (2026-12-27)
 
 ### Bug Fixes
