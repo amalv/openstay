@@ -81,7 +81,12 @@ export default function App() {
         <div className="wrap flex items-center justify-between">
           <div className="flex items-center gap-6">
             <div className="brand">
-              <img src="/mark.svg" alt="" width="34" height="34" />
+              <img
+                src={`${import.meta.env.BASE_URL}mark.svg`}
+                alt=""
+                width="34"
+                height="34"
+              />
               OpenStay
             </div>
             <div className="hidden sm:flex items-center gap-2 pl-6 border-l border-slate-200 text-sm font-medium">
